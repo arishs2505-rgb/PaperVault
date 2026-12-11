@@ -8,7 +8,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-      <section class="page-title">
+
+  <header class="header">
+    <div class="container nav"> <!--container nav gives the div two classes: container keeps it centred, and nav puts the logo and menu side by side.-->
+      <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo" class="logo-badge">PAPERVAULT</a>
+      <nav class="menu"> <!--<nav> is the HTML tag for a menu of links . it is basically div but nav navigation tell google and screen readers what part it is so better to use it-->
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="papers.html">Past Papers</a>
+        <a href="flashcards.html" class="active">Flashcards</a>
+        <a href="notes.html">Notes</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-title">
     <div class="container">
       <p class="eyebrow">Active Recall</p>
       <h1>Flashcards</h1>
@@ -16,12 +32,32 @@
       <div class="ornament">◆</div>
     </div>
   </section>
-    
-    </footer>
+
+  <section class="container flash-page"><!--it holds the whole flashcard area also flashpage is the css-->
+     <div class="chips" id="deck-buttons"></div><!-- this will hold the deck buttons -->
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <img src="assets/iobm-logo.png" alt="IoBM logo" class="footer-badge">
+      <p class="logo">PAPERVAULT</p>
+      <div class="ornament">◆</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="papers.html">Past Papers</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="notes.html">Notes</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="small">© 2026 PaperVault · A student ICT project for IoBM · Not an official IoBM website</p>
+    </div>
+  </footer>
 
   <a class="whatsapp-float" href="https://wa.me/923218992539" target="_blank">WhatsApp</a>
-
-  <script src="data/content.js"></script> <!-- this is the list of flashcards-->
-  <script src="js/main.js"></script> <!-- it shows the cars and makes the buttons work-->
+<script src="data/content.js"></script>   <!-- this is the list of flashcards -->
+  <script src="js/main.js"></script>        <!-- it shows the cards and makes the buttons work -->
+ 
 </body>
 </html>
