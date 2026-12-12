@@ -26,22 +26,37 @@
 
   <section class="page-title">
     <div class="container">
-      <p class="eyebrow">Active Recall</p>
+      <p class="small-label">Active Recall</p>
       <h1>Flashcards</h1>
       <p class="italic">Read the question, think of the answer, then flip.</p>
-      <div class="ornament">◆</div>
+      <div class="diamond">◆</div>
     </div>
   </section>
 
-  <section class="container flash-page"><!--it holds the whole flashcard area also flashpage is the css-->
-     <div class="chips" id="deck-buttons"></div><!-- this will hold the deck buttons -->
+    <section class="container flash-page"><!--it holds the whole flashcard area also flashpage is the css-->
+     <div class="course-buttons" id="deck-buttons"></div><!-- this will hold the deck buttons -->
+
+     <button class="flashcard" id="flashcard">
+
+       <span class="flash-face flash-front"><!-- flash-face is the style both sides use, flash-front makes it the maroon front side we see first -->
+         <span class="small-label">Question</span>
+         <span id="card-front"></span> <!-- the main file will put the questions of each subject here-->
+       </span>
+
+       <span class="flash-face flash-back">
+         <span class="small-label">Answer</span>
+         <span id="card-back"></span> <!-- the main file will show the answers to the questions here-->
+       </span>
+
+     </button>
+
   </section>
 
   <footer class="footer">
     <div class="container">
       <img src="assets/iobm-logo.png" alt="IoBM logo" class="footer-badge">
       <p class="logo">PAPERVAULT</p>
-      <div class="ornament">◆</div>
+      <div class="diamond">◆</div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
