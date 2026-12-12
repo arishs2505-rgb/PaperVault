@@ -33,7 +33,7 @@
     </div>
   </section>
 
-    <section class="container flash-page"><!--it holds the whole flashcard area also flashpage is the css-->
+  <section class="container flash-page"><!--it holds the whole flashcard area also flashpage is the css-->
      <div class="course-buttons" id="deck-buttons"></div><!-- this will hold the deck buttons -->
 
      <button class="flashcard" id="flashcard">
@@ -49,6 +49,18 @@
        </span>
 
      </button>
+
+     <p class="flash-hint">Click the card to flip it</p>
+
+     <div class="flash-nav">
+       <button class="btn btn-line" id="prev-card">← Prev</button>
+       <span class="flash-count" id="card-count"></span>
+       <button class="btn btn-solid" id="next-card">Next →</button>
+     </div>
+
+     <div class="center">
+       <button class="shuffle" id="shuffle-cards">Shuffle Deck</button>
+     </div>
 
   </section>
 
@@ -71,8 +83,8 @@
   </footer>
 
   <a class="whatsapp-float" href="https://wa.me/923218992539" target="_blank">WhatsApp</a>
-<script src="data/content.js"></script>   <!-- this is the list of flashcards -->
+  <script src="data/content.js"></script>   <!-- this is the list of flashcards -->
   <script src="js/main.js"></script>        <!-- it shows the cards and makes the buttons work -->
- 
+
 </body>
 </html>
