@@ -13,7 +13,7 @@ h1, h2, h3 {
   max-width: 1100px;
   margin: 0 auto;
 }
-.eyebrow {                  
+.small-label {                  
   font-size: 12px;
   letter-spacing: 5px;
   text-transform: uppercase;
@@ -27,9 +27,30 @@ h1, h2, h3 {
   color: var(--light-cream);
 }
 
-.ornament {                
+.diamond {                
   margin: 25px 0;
   color: var(--light-cream);
   font-size: 10px;
+}
+
+.flash-page {
+    max-width : 720px; /* the whole flashcard page will fit nicely: --! */
+    padding-bottom: 90px;
+    
+}
+
+.center {
+    text-align: center;
+}
+
+.flashcard {
+    display: block; /* the flashcard will be a block element: --! */
+    width: 100%;
+    height : 320px; /* the flashcard will fit nicely: --! */
+    border : none;
+    cursor : pointer;
+    background-color : none;
+    perspective : 1400px; /*perspective adds 3D depth, so when the card flips, it looks like a real card turning towards you instead of a flat picture squashing*/
+
 }
 

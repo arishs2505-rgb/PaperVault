@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html>
-    <head>
 
-      
+   
+<html lang="en">   <!--  and it's in English -->
+     <head>
     <meta charset="UTF-8">                                  <!-- lets the page show symbols like ◆ and © -->
     <meta name="viewport" content="width=device-width">     <!-- makes the page fit on phones -->
     <title>Courses | PaperVault</title>                   
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">   <!-- gets our fonts from Google -->
-    <link rel="stylesheet" href="css/style.css">   
+    <link rel="stylesheet" href="style.css">   
 
 
     </head>
@@ -15,18 +15,18 @@
 <body>
     <header class="header"> <!-- top part of page -->
 
-        <div class="container ">
+        <div class="container nav">
 
             <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo" class="logo-badge">PAPERVAULT</a> 
 
                  <nav class="menu"> <!--it means navigation bar menu-->
 
                     <a href="index.html">Home</a>
-                    <a href="courses.html">Courses</a>
+                    <a href="courses.html" class="active">Courses</a>  <!--active highlights the page we r on-->
                     <a href="about.html">About</a>
-                    <a href="contact.html">Contact</a>
-                    <a href="paper.html">Paper</a>
-                    <a href="flashcard.html">Flashcard</a>
+                    <a href="contact.html" >Contact</a>  
+                    <a href="papers.html">Paper</a>
+                    <a href="flashcards.html">Flashcard</a>
                     <a href="notes.html">Notes</a>
 
                  </nav>
@@ -39,12 +39,12 @@
 
             <div class="container">
                  <!-- <div> = a box inside the chapter, used for arranging things (keeps it in the middle) -->
-                    <p class="eyebrow">The Collection</p>
+                    <p class="small-label">The Collection</p>
                     <h1>Courses</h1>
                     <p class="italic">Every topic of your first semester, in order.</p>
 
                     
-                    <div class="ornament">◆</div>
+                    <div class="diamond">◆</div>
                     <div class="course-nav" id="course-nav"></div>
 
 
@@ -61,7 +61,7 @@
                <img src="assets/iobm-logo.png" alt="IoBM logo" class="footer-badge">   
                <p class="logo">PAPERVAULT</p>              
       
-             <div class="ornament">◆</div>              
+             <div class="diamond">◆</div>              
 
              <div class="footer-links">                 
        
