@@ -54,3 +54,9 @@ h1, h2, h3 {
 
 }
 
+
+<!-- For the Contact Page--> 
+.mail { display: grid; grid-template-columns: 1fr 1 fr; border: 1px solid var(--line)}
+.contact {padding: 70px 40px; text-align: center;}
+.contact + .contact {border-left: 1px solid var(--line);}
+.contact + value {font-family: var(--accent-font); font-size: 1.7rem; margin: 14px 0 30px; overflow-wrap: anywhere;}
