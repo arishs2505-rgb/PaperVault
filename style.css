@@ -33,6 +33,7 @@ h1, h2, h3 {
   font-size: 10px;
 }
 
+/* FLASHCARD PAGE STYLING */    
 .flash-page {
     max-width : 720px; /* the whole flashcard page will fit nicely: --! */
     padding-bottom: 90px;
@@ -55,7 +56,7 @@ h1, h2, h3 {
 }
 
 
-<!-- For the Contact Page--> 
+/*  For the Contact Page*/
 .mail { display: grid; grid-template-columns: 1fr 1 fr; border: 1px solid var(--line)}
 .contact {padding: 70px 40px; text-align: center;}
 .contact + .contact {border-left: 1px solid var(--line);}
