@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | PaperVault</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
@@ -12,13 +13,13 @@
 
  <!--Creating a header for the About page-->
     <header class="header">
-        <div class="navbar">
+        <div class="container nav">
             <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo"
-                    class="logo">PAPERVAULT</a>
-            <nav class="pages">
+                    class="logo-badge">PAPERVAULT</a>
+            <nav class="menu">
 
                 <!--opens the desired page on the current tab-->
-                <a href="index.html">Home Page</a>
+                <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="courses.html">Courses</a>
                 <a href="papers.html">Past Papers</a>
@@ -29,14 +30,75 @@
         </div>
     </header>
 
-     <!-- Making the footer for About page-->
+
+
+<!--Page Title-->
+    <section class="mainheading">
+        <div class="container">
+            <p class="small-label"> Our Story </p>
+            <h1>About PaperVault</h1>
+            <p class="italic">Made by IoBM students, for IoBM students</p>
+            <div class="diamond">◆</div>
+        </div>
+    </section>
+
+
+
+ <section class="container about-intro">
+    <p class="lead">PaperVault started as our ICT project at the Institute of Business Management, Karachi. First semester felt scattered: notes in one place, past papers in a group chat, formulas on a phone screenshot. So we built one calm place to keep it all.</p>
+    <p>Every course is broken into clear topics, with practice questions, flashcards and past papers alongside. Your own notes stay private, saved only on your device. Everything is free.</p>
+  </section>
+
+  <!-- ========== VALUES ========== -->
+  <section class="section">
+    <div class="container center">
+      <p class="eyebrow">What We Believe</p>
+      <h2>Three Promises</h2>
+      <div class="features">
+        <div class="feature">
+          <span class="numeral">i.</span>
+          <h3>Clear</h3>
+          <p>Short, simple explanations. No clutter, no noise, just what you need to revise.</p>
+        </div>
+        <div class="feature">
+          <span class="numeral">ii.</span>
+          <h3>Free</h3>
+          <p>Every topic, quiz, flashcard and paper is free for every IoBM student.</p>
+        </div>
+        <div class="feature">
+          <span class="numeral">iii.</span>
+          <h3>Private</h3>
+          <p>Your notes and saved papers live in your own browser. Nobody else can see them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section"> 
+  <div class="container center">
+    <p class="small-label">The team</p>
+    <h2>Who Made This</h2>
+    <div class="team">
+        <div class="member"><span class="initial">A</span><h3>Hamna & Arisha</h3><p>Design &amp; Layout</p></div>
+        <div class="member"><span class="initial">B</span><h3>Hamna & Arisha</h3><p>Content &amp; Notes</p></div>
+        <div class="member"><span class="initial">C</span><h3>Hamna & Arisha</h3><p>Code &amp; Testing</p></div>
+    </div>
+      <p class="small about-note">PaperVault is a student project and is not an official IoBM website.</p>
+    </div>
+  </section>
+        
+
+
+<!-- Making the footer for About page-->
 
 <footer class="footer">
-    <div class="myfooter">
-        <p class="iobmlogo">PAPERVAULT</p>
-        <div class="footerlinks">
+    <div class="container">
+        <img src="assets/iobm-logo.png" alt="IoBM logo" class="footer-badge">
+        <p class="logo">PAPERVAULT</p>
         <div class="diamond">◆</div>
-            <a href="index.html">Home Page</a>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="courses.html">Courses</a>
             <a href="papers.html"> Past Papers</a>
@@ -44,11 +106,11 @@
             <a href="notes.html">Notes</a>
             <a href="contact.html">Contact</a>
         </div>
-        <p class="imp"> 2026 PaperVault · A student ICT Project</p>
+            <p class="imp"> © 2026 PaperVault · A student ICT project · Not an official IoBM website</p>
     </div>
 </footer>
 
-<a class="">put whatsapp links here</a>
+<a class="WAfloat" href="https://wa.me/923218992539" target="_blank">WhatsApp</a>
 
 
 <script src="data/content.js"></script>

@@ -4,48 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Past Papers | PaperVault </title>
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
 </head>
 <body>
 
     <!-- Making the header for past papers page--> 
-    <headher class="header">
-        <div class="Navbar">
-            <nav class="linkedpages">
-              <a href="index.html">HomePage</a>
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo" class="logo-badge">PAPERVAULT</a>
+            <nav class="menu">
+              <a href="index.html">Home</a>
               <a href="about.html">About</a>
               <a href="courses.html">Courses</a>
               <a href="papers.html"> Past Papers</a>
-              <a href="flashcars.html">Notes</a>
-              <a href="contact.html">contact</a>
-              </nav>
-    </headher>
+              <a href="flashcards.html">Flashcards</a>
+             <a href="notes.html">Notes</a>
+              <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
 
 
-    <section class="PP">
-    <div class="homecss"></div>
-</section>
+    <section class="mainheading">
+     <div class="container">
+        <p class="small-label">The Archive</p>
+        <h1>Past Papers</h1>
+        <p class="italic">Past papers for every subject, in one place</p>
+        <div class="diamond">◆</div>
+
+     </div>
+   </section>
+
+   
+    <!--The list of papers comes from data/content.js -->
+
+  <section class="container papers-page">
+    <div class="paper-grid" id="paper-grid"></div>
+  </section>
+
 
     <!-- Making the footer for past papers page-->
 
 <footer class="footer">
-    <div class="myfooter">
-        <p class="iobmlogo">PAPERVAULT</p>
-        <div class="footerlinks">
-            <a href="index.html">Home Page</a>
+    <div class="container"> 
+      <img src="assets/iobm-logo.png" alt="IoBM logo" class="footer-badge">
+        <p class="logo">PAPERVAULT</p>
+        <div class="diamond">◆</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="courses.html">Courses</a>
-            <a href="papers.html"> Past Papers</a>
+            <a href="papers.html">Past Papers</a>
             <a href="flashcards.html">Flashcards</a>
             <a href="notes.html">Notes</a>
             <a href="contact.html">Contact</a>
         </div>
-        <p class="imp"> 2026 PaperVault · A student ICT Project</p>
+            <p class="imp"> © 2026 PaperVault · A student ICT project · Not an official IoBM website</p>
     </div>
 </footer>
 
-<a class="">put whatsapp links here</a>
+<a class="WAfloat" href="https://wa.me/923218992539" target="_blank">WhatsApp</a>
 
 
 <script src="data/content.js"></script>
