@@ -33,7 +33,30 @@
     </div>
   </section>
 
-  <!-- NOTES PART GOES HERE -->
+  <section class="container notes-layout">
+    <form class="note-form" id="note-form">
+        <h3>New Note</h3>
+        <input class="field" id="note-title" placeholder="Title" required> 
+        <!--you cant save if this box is empty is what required does-->
+       
+        <select class="field" id="note-course">
+            <option>ICT</option>
+            <option>Calculus</option>
+            <option>Applied Physics</option>
+            <option>Programming Fundamentals</option>
+        </select> <!--this opens a dropdown menu-->
+
+        <textarea class="field" id="note-text" placeholder="Write your note here…" required></textarea>
+        <!--textarea is like input but for many lines of text and required means that the box cant be left empty-->
+
+        <button type="submit" class="btn btn-solid">Save Note</button>
+
+
+
+    </form>
+    <div class="notes-list" id="notes-list"></div>
+    <!--saved notes will show here-->
+  </section>
 
   <footer class="footer">
     <div class="container">
@@ -49,7 +72,7 @@
         <a href="notes.html">Notes</a>
         <a href="contact.html">Contact</a>
       </div>
-      <p class="small">© 2026 PaperVault · A student ICT project for IoBM · Not an official IoBM website</p>
+      <p class="imp">© 2026 PaperVault · A student ICT project for IoBM · Not an official IoBM website</p>
     </div>
   </footer>
 
