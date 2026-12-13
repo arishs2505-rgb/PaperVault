@@ -1,3 +1,16 @@
+body {
+  font-family: var(--body-font);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.7;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--wine) 0%, var(--velvet) 35%, var(--velvet-dark) 80%) fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+
 h2 {
   font-size: 40px;
   margin: 15px 0;
@@ -60,3 +73,11 @@ h1, h2, h3 {
 .contact {padding: 70px 40px; text-align: center;}
 .contact + .contact {border-left: 1px solid var(--line);}
 .contact + value {font-family: var(--accent-font); font-size: 1.7rem; margin: 14px 0 30px; overflow-wrap: anywhere;}
+
+
+.WAfloat {
+  position: fixed;  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  background: var(--cream); color: var(--velvet-dark);
+  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+  padding: 12px 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
