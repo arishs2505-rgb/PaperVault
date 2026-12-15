@@ -1,56 +1,70 @@
-/*every page*/
+/* every page */
 
 :root {
-  --velvet: #3a0710;        
-  --velvet-dark: #1c0306;  
-  --wine: #5c0c1b;         
-  --rose: #d98a96;         
-  --cream: #f3e8d8;        
+  --velvet: #3a0710;
+  --velvet-dark: #1c0306;
+  --wine: #5c0c1b;
+  --rose: #d98a96;
+  --cream: #f3e8d8;
   --cream-soft: rgba(243, 232, 216, 0.68);
   --line: rgba(243, 232, 216, 0.16);
   --pearl: #ece6dc;
 
-  --title-font: "Cinzel", Georgia, serif;         
-  --accent-font: "Cormorant Garamond", Georgia, serif; 
-  --body-font: "Jost", Arial, sans-serif;           
+  /* other names the CSS uses */
+  --dark-maroon: #1c0306;
+  --maroon: #5c0c1b;
+  --light-cream: rgba(243, 232, 216, 0.68);
+
+  --title-font: "Cinzel", Georgia, serif;
+  --accent-font: "Cormorant Garamond", Georgia, serif;
+  --body-font: "Jost", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   font-family: var(--body-font);
   font-weight: 300;
   color: var(--cream);
   line-height: 1.7;
-
+  background-color: var(--velvet);
+  background-image: radial-gradient(circle at top, var(--wine) 0%, var(--velvet) 45%, var(--velvet-dark) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 a {
   color: var(--cream);
   text-decoration: none;
 }
+
 img {
   max-width: 100%;
 }
 
-
-
+h1, h2, h3 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
 
 h2 {
   font-size: 40px;
   margin: 15px 0;
 }
-h1, h2, h3 {
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 400;
-      text-transform: uppercase;
-        letter-spacing: 2px;
-        }
+
 .container {
   width: 90%;
   max-width: 1100px;
   margin: 0 auto;
 }
 
-.small-label {                  
+.small-label,
+.eyebrow {
   font-size: 12px;
   letter-spacing: 5px;
   text-transform: uppercase;

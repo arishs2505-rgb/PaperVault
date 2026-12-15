@@ -95,3 +95,124 @@ for (let i = 0; i < counts.length; i++) {
   }
 }
 
+
+
+/
+
+
+// ===FLASHCARDS //=
+
+const flashcard = document.querySelector("#flashcard");
+let cards = [];   // the cards of the chosen course
+let number = 0;   // which card we are on
+
+// show the card we are on
+function showCard() {
+  flashcard.classList.remove("flipped");
+  document.querySelector("#card-front").textContent = cards[number].front;
+  document.querySelector("#card-back").textContent = cards[number].back;
+  document.querySelector("#card-count").textContent = (number + 1) + " / " + cards.length;
+}
+
+// a course button was clicked
+function chooseCourse(i) {
+  cards = COURSES[i].flashcards;
+  number = 0;
+  showCard();
+}
+
+function flipCard() {
+  flashcard.classList.toggle("flipped");
+}
+
+function nextCard() {
+  number = number + 1;
+  if (number === cards.length) {
+    number = 0;               // back to the first card
+  }
+  showCard();
+}
+
+function prevCard() {
+  number = number - 1;
+  if (number < 0) {
+    number = cards.length - 1;   // go to the last card
+  }
+  showCard();
+}
+
+function shuffleCards() {
+  cards.sort(function () { return Math.random() - 0.5; });   // mix randomly
+  number = 0;
+  showCard();
+}
+
+if (flashcard) {
+  // one button for each course
+  for (let i = 0; i < COURSES.length; i++) {
+    document.querySelector("#deck-buttons").innerHTML += `<button onclick="chooseCourse(${i})">${COURSES[i].short}</button>`;
+  }
+
+  flashcard.onclick = flipCard;
+  document.querySelector("#next-card").onclick = nextCard;
+  document.querySelector("#prev-card").onclick = prevCard;
+  document.querySelector("#shuffle-cards").onclick = shuffleCards;
+
+  chooseCourse(0);   // start with the first course
+}
+
+
+//  NOTES //
+
+const noteForm = document.querySelector("#note-form");
+const notesList = document.querySelector("#notes-list");
+let notes = [];
+
+// show all the notes
+function showNotes() {
+  notesList.innerHTML = "";
+  for (let i = 0; i < notes.length; i++) {
+    notesList.innerHTML += `
+      <div class="note">
+        <p class="meta">${notes[i].course}</p>
+        <h4>${notes[i].title}</h4>
+        <p>${notes[i].text}</p>
+        <button onclick="deleteNote(${i})">Delete</button>
+      </div>`;
+  }
+}
+
+// save the notes in the browser
+function saveNotes() {
+  localStorage.setItem("notes", JSON.stringify(notes));
+}
+
+// Delete was clicked
+function deleteNote(i) {
+  notes.splice(i, 1);   // remove 1 note at position i
+  saveNotes();
+  showNotes();
+}
+
+if (noteForm) {
+  // load the saved notes
+  if (localStorage.getItem("notes")) {
+    notes = JSON.parse(localStorage.getItem("notes"));
+  }
+  showNotes();
+
+  // Save Note was clicked
+  noteForm.onsubmit = function (event) {
+    event.preventDefault();   // stop the page from reloading
+    notes.push({
+      title: document.querySelector("#note-title").value,
+      course: document.querySelector("#note-course").value,
+      text: document.querySelector("#note-text").value
+    });
+    saveNotes();
+    showNotes();
+    noteForm.reset();         // empty the boxes
+  };
+}
+
+
