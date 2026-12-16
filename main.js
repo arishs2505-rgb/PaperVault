@@ -89,19 +89,40 @@ for (let i = 0; i < counts.length; i++) {
 }
 
 
+<<<<<<< HEAD
 // PART 5: FLASHCARDS
 
 const flashcard = document.querySelector("#flashcard");
 let cards = [];
 let number = 0;
 
+=======
+
+/
+
+
+// ===FLASHCARDS //=
+
+const flashcard = document.querySelector("#flashcard");
+let cards = [];   // the cards of the chosen course
+let number = 0;   // which card we are on
+
+// show the card we are on
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
 function showCard() {
   flashcard.classList.remove("flipped");
   document.querySelector("#card-front").textContent = cards[number].front;
   document.querySelector("#card-back").textContent = cards[number].back;
+<<<<<<< HEAD
   document.querySelector("#card-count").textContent = `${number + 1} / ${cards.length}`;
 }
 
+=======
+  document.querySelector("#card-count").textContent = (number + 1) + " / " + cards.length;
+}
+
+// a course button was clicked
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
 function chooseCourse(i) {
   cards = COURSES[i].flashcards;
   number = 0;
@@ -113,22 +134,44 @@ function flipCard() {
 }
 
 function nextCard() {
+<<<<<<< HEAD
   number = (number + 1) % cards.length;
+=======
+  number = number + 1;
+  if (number === cards.length) {
+    number = 0;               // back to the first card
+  }
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
   showCard();
 }
 
 function prevCard() {
+<<<<<<< HEAD
   number = (number - 1 + cards.length) % cards.length;
+=======
+  number = number - 1;
+  if (number < 0) {
+    number = cards.length - 1;   // go to the last card
+  }
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
   showCard();
 }
 
 function shuffleCards() {
+<<<<<<< HEAD
   cards.sort(() => Math.random() - 0.5);
+=======
+  cards.sort(function () { return Math.random() - 0.5; });   // mix randomly
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
   number = 0;
   showCard();
 }
 
 if (flashcard) {
+<<<<<<< HEAD
+=======
+  // one button for each course
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
   for (let i = 0; i < COURSES.length; i++) {
     document.querySelector("#deck-buttons").innerHTML += `<button onclick="chooseCourse(${i})">${COURSES[i].short}</button>`;
   }
@@ -138,18 +181,32 @@ if (flashcard) {
   document.querySelector("#prev-card").onclick = prevCard;
   document.querySelector("#shuffle-cards").onclick = shuffleCards;
 
+<<<<<<< HEAD
   chooseCourse(0);
 }
 
 // PART 6: NOTES
+=======
+  chooseCourse(0);   // start with the first course
+}
+
+
+//  NOTES //
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
 
 const noteForm = document.querySelector("#note-form");
 const notesList = document.querySelector("#notes-list");
 let notes = [];
 
+<<<<<<< HEAD
 function showNotes() {
   notesList.innerHTML = "";
 
+=======
+// show all the notes
+function showNotes() {
+  notesList.innerHTML = "";
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
   for (let i = 0; i < notes.length; i++) {
     notesList.innerHTML += `
       <div class="note">
@@ -161,17 +218,28 @@ function showNotes() {
   }
 }
 
+<<<<<<< HEAD
+=======
+// save the notes in the browser
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
 function saveNotes() {
   localStorage.setItem("notes", JSON.stringify(notes));
 }
 
+<<<<<<< HEAD
 function deleteNote(i) {
   notes.splice(i, 1);
+=======
+// Delete was clicked
+function deleteNote(i) {
+  notes.splice(i, 1);   // remove 1 note at position i
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
   saveNotes();
   showNotes();
 }
 
 if (noteForm) {
+<<<<<<< HEAD
   if (localStorage.getItem("notes")) {
     notes = JSON.parse(localStorage.getItem("notes"));
   }
@@ -181,14 +249,35 @@ if (noteForm) {
   noteForm.onsubmit = function(event) {
     event.preventDefault();
 
+=======
+  // load the saved notes
+  if (localStorage.getItem("notes")) {
+    notes = JSON.parse(localStorage.getItem("notes"));
+  }
+  showNotes();
+
+  // Save Note was clicked
+  noteForm.onsubmit = function (event) {
+    event.preventDefault();   // stop the page from reloading
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
     notes.push({
       title: document.querySelector("#note-title").value,
       course: document.querySelector("#note-course").value,
       text: document.querySelector("#note-text").value
     });
+<<<<<<< HEAD
 
     saveNotes();
     showNotes();
     noteForm.reset();
   };
 }
+=======
+    saveNotes();
+    showNotes();
+    noteForm.reset();         // empty the boxes
+  };
+}
+
+
+>>>>>>> 1f8ca24ebd4571f031963149b98f24e4e64678eb
