@@ -1,18 +1,37 @@
-/*every page*/
+/* =========================================
+   PAPERVAULT — CHERRY WINE THEME
+   Simple and organised CSS
+   ========================================= */
+
+
+/* 1. COLOURS AND FONTS */
 
 :root {
-  --velvet: #3a0710;        
-  --velvet-dark: #1c0306;  
-  --wine: #5c0c1b;         
-  --rose: #d98a96;         
-  --cream: #f3e8d8;        
+  --velvet: #3a0710;
+  --velvet-dark: #1c0306;
+  --wine: #5c0c1b;
+  --rose: #d98a96;
+  --cream: #f3e8d8;
   --cream-soft: rgba(243, 232, 216, 0.68);
   --line: rgba(243, 232, 216, 0.16);
   --pearl: #ece6dc;
 
-  --title-font: "Cinzel", Georgia, serif;         
-  --accent-font: "Cormorant Garamond", Georgia, serif; 
-  --body-font: "Jost", Arial, sans-serif;           
+  --title-font: "Cinzel", Georgia, serif;
+  --accent-font: "Cormorant Garamond", Georgia, serif;
+  --body-font: "Jost", Arial, sans-serif;
+}
+
+
+/* 2. BASIC STYLING */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -20,59 +39,69 @@ body {
   font-weight: 300;
   color: var(--cream);
   line-height: 1.7;
-
+  background: var(--velvet-dark);
 }
 
 a {
   color: var(--cream);
   text-decoration: none;
 }
+
 img {
   max-width: 100%;
 }
 
-
-
+h1, h2, h3 {
+  font-family: var(--title-font);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 
 h2 {
   font-size: 40px;
   margin: 15px 0;
 }
-h1, h2, h3 {
-      font-family: "Cinzel", Georgia, serif;
-      font-weight: 400;
-      text-transform: uppercase;
-        letter-spacing: 2px;
-        }
+
 .container {
   width: 90%;
   max-width: 1100px;
-  margin: 0 auto;
+  margin: auto;
 }
 
-.small-label {                  
-  font-size: 12px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  color: var(--light-cream);
+.center {
+  text-align: center;
 }
 
-.italic {                  
-  font-family: "Cormorant Garamond", Georgia, serif;
+.small-label,
+.imp,
+.small {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--cream-soft);
+}
+
+.italic {
+  font-family: var(--accent-font);
   font-style: italic;
   font-size: 22px;
-  color: var(--light-cream);
+  color: var(--cream-soft);
 }
 
-.diamond {                
+.diamond {
   margin: 25px 0;
-  color: var(--light-cream);
-  font-size: 10px;
+  color: var(--rose);
 }
 
-/* --- header --- */
+
+/* 3. HEADER AND FOOTER */
+
 .header {
-  background-color: var(--dark-maroon);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--velvet-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .nav {
@@ -86,14 +115,18 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: var(--title-font);
   font-size: 20px;
+}
+
+.logo-badge,
+.footer-badge {
+  border-radius: 50%;
+  background: var(--pearl);
 }
 
 .logo-badge {
   width: 40px;
-  border-radius: 50%;
-  background-color: var(--cream);
 }
 
 .menu {
@@ -103,53 +136,19 @@ h1, h2, h3 {
 
 .menu a.active {
   text-decoration: underline;
+  color: var(--rose);
 }
 
-/* --- buttons --- */
-.btn {
-  display: inline-block;
-  padding: 12px 25px;
-  border: 1px solid var(--cream);
-}
-
-.btn-solid {
-  background-color: var(--cream);
-  color: var(--dark-maroon);
-}
-
-.btn-line {
-  background-color: transparent;
-  color: var(--cream);
-}
-
-.btn.disabled {
-  opacity: 0.5;
-}
-
-.buttons {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 30px;
-}
-
-/* --- page title --- */
-.page-title {
-  text-align: center;
-  padding: 50px 0;
-}
-
-/* --- footer --- */
 .footer {
   text-align: center;
   padding: 40px 0;
+  margin-top: 40px;
   border-top: 1px solid var(--line);
 }
 
 .footer-badge {
   width: 70px;
-  border-radius: 50%;
-  background-color: var(--cream);
+  margin-bottom: 15px;
 }
 
 .footer-links {
@@ -160,316 +159,72 @@ h1, h2, h3 {
   margin: 20px 0;
 }
 
-.imp,
-.small {
-  font-size: 13px;
-  color: var(--light-cream);
+.footer-links a:hover {
+  color: var(--rose);
 }
 
-.whatsapp-float {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  background-color: var(--cream);
-  color: var(--dark-maroon);
-  padding: 10px 20px;
-}
-
-
-
-
-/* FLASHCARD PAGE STYLING */    
-.flash-page {
-    max-width : 720px; /* the whole flashcard page will fit nicely: --! */
-    padding-bottom: 90px;
-    
-}
-
-.center {
-    text-align: center;
-}
-
-.flashcard {
-    display: block; /* the flashcard will be a block element: --! */
-    width: 100%;
-    height : 320px; /* the flashcard will fit nicely: --! */
-    border : none;
-    cursor : pointer;
-    background-color : none;
-    perspective : 1400px; /*perspective adds 3D depth, so when the card flips, it looks like a real card turning towards you instead of a flat picture squashing*/
-
-}
-
-
-/*  For the Contact Page*/
-.mail { display: grid; grid-template-columns: 1fr 1 fr; border: 1px solid var(--line)}
-.contact {padding: 70px 40px; text-align: center;}
-.contact + .contact {border-left: 1px solid var(--line);}
-.contact + value {font-family: var(--accent-font); font-size: 1.7rem; margin: 14px 0 30px; overflow-wrap: anywhere;}
-
-
+.whatsapp-float,
 .WAfloat {
-  position: fixed;  position: fixed; right: 22px; bottom: 22px; z-index: 60;
-  background: var(--cream); color: var(--velvet-dark);
-  font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
-  padding: 12px 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-/*  COURSES PAGE  */
-
-/* buttons under the title (ICT, Calculus...) */
-.course-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.course-nav a {
-  padding: 10px 20px;
-  border: 1px solid var(--line);
-}
-
-/* one whole course */
-.course {
-  padding: 50px 0;
-  border-top: 1px solid var(--line);
-}
-
-.course-head {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-/* the topics in 2 columns */
-.topics {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px 40px;
-}
-
-.topics li {
-  border-bottom: 1px solid var(--line);
-  padding: 10px 0;
-}
-
-.topics strong {
-  display: block;
-}
-
-.topics span {
-  font-size: 14px;
-  color: var(--light-cream);
-}
-
-/* the quiz box */
-.quiz {
-  margin-top: 40px;
-  padding: 30px;
-  border: 1px solid var(--line);
-}
-
-.question {
-  margin-bottom: 20px;
-}
-
-.question button {
-  padding: 8px 16px;
-  margin: 5px;
-  background-color: transparent;
-  color: var(--cream);
-  border: 1px solid var(--line);
-  cursor: pointer;
-}
-
-.question button.right {
-  background-color: var(--cream);
-  color: var(--dark-maroon);
-}
-
-.question button.wrong {
-  text-decoration: line-through;
-  opacity: 0.5;
-}
-
-
-/* - 3. FLASHCARDS PAGE */
-
-/* the flashcard area */
-.flash-page {
-  max-width: 700px;
-  padding-bottom: 60px;
-}
-
-/* course buttons above the card */
-.course-buttons,
-.chips {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-}
-
-.course-buttons button {
-  padding: 10px 20px;
-  background-color: transparent;
-  color: var(--cream);
-  border: 1px solid var(--line);
-  cursor: pointer;
-}
-
-.course-buttons button.active {
-  background-color: var(--cream);
-  color: var(--dark-maroon);
-}
-
-/* the card */
-.flashcard {
-  display: block;
-  width: 100%;
-  height: 300px;
-  position: relative;
-  border: none;
-  background: none;
-  cursor: pointer;
-  perspective: 1000px;   /* makes the flip look 3D */
-}
-
-/* both sides of the card */
-.flash-face {
-  position: absolute;    /* both sides sit in the same spot */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  font-size: 24px;
-  border: 1px solid var(--line);
-  backface-visibility: hidden;   /* hide the side facing away */
-  transition: transform 0.6s;    /* smooth flip */
-}
-
-/* front side */
-.flash-front {
-  background-color: var(--wine);
-  color: var(--cream);
-}
-
-/* back side (starts turned around) */
-.flash-back {
-  background-color: var(--cream);
-  color: var(--dark-maroon);
-  transform: rotateY(180deg);
-}
-
-/* after clicking: the card turns over */
-.flashcard.flipped .flash-front {
-  transform: rotateY(180deg);
-}
-
-.flashcard.flipped .flash-back {
-  transform: rotateY(0deg);
-}
-
-.flash-hint {
-  text-align: center;
-  color: var(--light-cream);
-}
-
-/* Prev, count, Next in one row */
-.flash-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* Shuffle Deck */
-.shuffle {
-  margin-top: 20px;
-  background: none;
-  border: none;
-  color: var(--light-cream);
-  cursor: pointer;
-}
-
-
-/*. NOTES PAGE   */
-
-/* form on the left, notes on the right */
-.notes-layout {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 30px;
-  padding-bottom: 60px;
-}
-
-/* the form */
-.note-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 25px;
-  border: 1px solid var(--line);
-}
-
-/* the title, course and note boxes */
-.field {
-  padding: 10px;
-  background-color: transparent;
-  color: var(--cream);
-  border: 1px solid var(--line);
-}
-
-.field option {
-  background-color: var(--dark-maroon);
-}
-
-textarea.field {
-  height: 150px;
-}
-
-/* the saved notes */
-.notes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.note {
-  padding: 20px;
-  border: 1px solid var(--line);
-}
-
-.note .meta {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  padding: 12px 20px;
+  background: var(--cream);
+  color: var(--velvet-dark);
   font-size: 12px;
-  color: var(--light-cream);
 }
 
-.note button {
-  background: none;
-  border: none;
-  color: var(--light-cream);
+
+/* 4. BUTTONS */
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  border: 1px solid var(--cream);
   cursor: pointer;
+  transition: 0.3s;
 }
 
-/* message when there are no notes */
-.empty {
+.btn-solid {
+  background: var(--cream);
+  color: var(--velvet-dark);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--cream);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--rose);
+}
+
+.btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+
+/* 5. PAGE TITLES */
+
+.page-title {
   text-align: center;
-  padding: 40px;
-  border: 1px dashed var(--line);
-  color: var(--light-cream);
+  padding: 50px 0;
 }
 
 
-/*  HOME PAGE   */
+/* 6. HOME PAGE */
 
-/* top part */
 .hero {
   text-align: center;
   padding: 40px 0 60px;
@@ -479,13 +234,14 @@ textarea.field {
   font-size: 50px;
 }
 
-/* the spinning coin */
+/* Spinning coin */
+
 .coin-stage {
   height: 300px;
   display: flex;
   justify-content: center;
   align-items: center;
-  perspective: 1000px;           /* makes the coin look 3D */
+  perspective: 1000px;
 }
 
 .coin-float {
@@ -496,34 +252,27 @@ textarea.field {
   width: 220px;
   height: 220px;
   position: relative;
-  transform-style: preserve-3d;  /* keep the layers in 3D */
-  animation: spin 8s linear infinite;   /* spin forever */
+  transform-style: preserve-3d;
+  animation: spin 8s linear infinite;
 }
 
-@keyframes spin {
-  from { transform: rotateY(0deg); }
-  to   { transform: rotateY(360deg); }
-}
-
-/* thin layers that make the coin thick */
-.coin .edge {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background-color: #b9b3aa;
-}
-
-/* front and back of the coin */
+.coin .edge,
 .coin .face {
   position: absolute;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background-color: #f1ece4;
+}
+
+.coin .edge {
+  background: #b9b3aa;
+}
+
+.coin .face {
   display: flex;
   justify-content: center;
   align-items: center;
+  background: var(--pearl);
   backface-visibility: hidden;
 }
 
@@ -539,7 +288,14 @@ textarea.field {
   width: 70%;
 }
 
-/* quick links row */
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+
+/* Quick links */
+
 .quick-links {
   display: flex;
   border-top: 1px solid var(--line);
@@ -549,20 +305,22 @@ textarea.field {
 
 .quick-links a {
   flex: 1;
-  text-align: center;
   padding: 20px 10px;
+  text-align: center;
 }
 
 .numeral {
   display: block;
   font-style: italic;
-  color: var(--light-cream);
+  color: var(--rose);
 }
 
-/* numbers row */
+
+/* Statistics */
+
 .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   text-align: center;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -577,10 +335,12 @@ textarea.field {
   font-size: 45px;
 }
 
-/* 3 feature boxes (also used on About) */
+
+/* Features */
+
 .features {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   margin-top: 40px;
 }
@@ -590,7 +350,9 @@ textarea.field {
   border: 1px solid var(--line);
 }
 
-/* course list */
+
+/* Course list */
+
 .course-list {
   margin-top: 40px;
 }
@@ -604,16 +366,17 @@ textarea.field {
   border-bottom: 1px solid var(--line);
 }
 
+
 /* FAQ */
+
 .faq {
   max-width: 700px;
-  margin: 40px auto 0;
-  text-align: left;
+  margin: 40px auto;
 }
 
 .faq details {
-  border-bottom: 1px solid var(--line);
   padding: 20px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .faq summary {
@@ -621,28 +384,271 @@ textarea.field {
   cursor: pointer;
 }
 
-/* "Stuck on a topic?" box */
+
+/* Closing section */
+
 .band {
-  text-align: center;
   padding: 60px 20px;
-  border: 1px solid var(--line);
   margin-bottom: 40px;
+  text-align: center;
+  border: 1px solid var(--line);
 }
 
-/* - 6. PAST PAPERS PAGE   */
+
+/* 7. COURSES PAGE */
+
+.course-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.course-nav a {
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+}
+
+.course {
+  padding: 50px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+
+.course-head {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 40px;
+  list-style: none;
+}
+
+.topics li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.topics strong {
+  display: block;
+}
+
+.topics span {
+  font-size: 14px;
+  color: var(--cream-soft);
+}
+
+
+/* Quiz */
+
+.quiz {
+  margin-top: 40px;
+  padding: 30px;
+  border: 1px solid var(--line);
+}
+
+.question {
+  margin-bottom: 20px;
+}
+
+.question button {
+  padding: 8px 16px;
+  margin: 5px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.question button.right {
+  background: var(--cream);
+  color: var(--velvet-dark);
+}
+
+.question button.wrong {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+
+/* 8. FLASHCARDS PAGE */
+
+.flash-page {
+  max-width: 700px;
+  padding-bottom: 60px;
+  margin: auto;
+}
+
+.course-buttons,
+.chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.course-buttons button,
+.chip {
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.course-buttons button.active,
+.chip.active {
+  background: var(--cream);
+  color: var(--velvet-dark);
+}
+
+.flashcard {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.flash-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  font-size: 24px;
+  border: 1px solid var(--line);
+  backface-visibility: hidden;
+  transition: transform 0.6s;
+}
+
+.flash-front {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+.flash-back {
+  background: var(--cream);
+  color: var(--velvet-dark);
+  transform: rotateY(180deg);
+}
+
+.flashcard.flipped .flash-front {
+  transform: rotateY(-180deg);
+}
+
+.flashcard.flipped .flash-back {
+  transform: rotateY(0deg);
+}
+
+.flash-hint {
+  text-align: center;
+  color: var(--cream-soft);
+}
+
+.flash-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.shuffle {
+  margin-top: 20px;
+  background: none;
+  border: none;
+  color: var(--cream-soft);
+  cursor: pointer;
+}
+
+
+/* 9. NOTES PAGE */
+
+.notes-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  padding-bottom: 60px;
+}
+
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 25px;
+  border: 1px solid var(--line);
+}
+
+.field {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.field option {
+  background: var(--velvet-dark);
+}
+
+textarea.field {
+  height: 150px;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.note {
+  padding: 20px;
+  border: 1px solid var(--line);
+}
+
+.note .meta {
+  font-size: 12px;
+  color: var(--cream-soft);
+}
+
+.note button {
+  background: none;
+  border: none;
+  color: var(--cream-soft);
+  cursor: pointer;
+}
+
+.empty {
+  padding: 40px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  color: var(--cream-soft);
+}
+
+
+/* 10. PAST PAPERS PAGE */
 
 .papers-page {
   padding-bottom: 60px;
 }
 
-/* 4 cards in a row */
 .paper-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
-/* one card */
 .paper {
   display: flex;
   flex-direction: column;
@@ -652,7 +658,7 @@ textarea.field {
 
 .paper .meta {
   font-size: 12px;
-  color: var(--light-cream);
+  color: var(--cream-soft);
 }
 
 .paper h4 {
@@ -660,33 +666,41 @@ textarea.field {
 }
 
 .paper .btn {
-  margin-top: auto;     /* button at the bottom of the card */
+  margin-top: auto;
   text-align: center;
 }
 
-  /* CONTACT PAGE  */ 
 
-/* email and WhatsApp side by side */
-.contact-cards {
+/* 11. CONTACT PAGE */
+
+.contact-cards,
+.mail {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   margin-bottom: 60px;
-}
-
-.contact-card {
-  padding: 40px;
-  text-align: center;
   border: 1px solid var(--line);
 }
 
+.contact-card,
+.contact {
+  padding: 40px;
+  text-align: center;
+}
+
+.contact + .contact {
+  border-left: 1px solid var(--line);
+}
+
 .contact-card .value {
+  margin: 14px 0;
+  font-family: var(--accent-font);
   font-size: 24px;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 
-/*  8. ABOUT PAGE  */
+/* 12. ABOUT PAGE */
 
 .about-intro {
   max-width: 700px;
@@ -697,10 +711,9 @@ textarea.field {
   font-size: 24px;
 }
 
-/* 3 team members in a row */
 .team {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   margin-top: 40px;
 }
@@ -710,15 +723,14 @@ textarea.field {
   border: 1px solid var(--line);
 }
 
-/* round circle with a letter */
 .member .initial {
   display: inline-block;
   width: 60px;
   height: 60px;
   line-height: 60px;
   border-radius: 50%;
-  background-color: var(--cream);
-  color: var(--maroon);
+  background: var(--cream);
+  color: var(--velvet-dark);
   font-size: 24px;
 }
 
@@ -727,10 +739,43 @@ textarea.field {
 }
 
 
-/* 9. PHONES  */
+/* 13. SCROLL EFFECTS */
 
-/* on small screens, put everything in 1 column */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  height: 3px;
+  width: 0;
+  background: var(--rose);
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(217, 138, 150, 0.15), transparent 70%);
+}
+
+
+/* 14. MOBILE RESPONSIVE DESIGN */
+
 @media (max-width: 800px) {
+
   .nav {
     flex-direction: column;
     gap: 10px;
@@ -750,6 +795,7 @@ textarea.field {
   .notes-layout,
   .paper-grid,
   .contact-cards,
+  .mail,
   .team {
     grid-template-columns: 1fr;
   }
@@ -776,5 +822,31 @@ textarea.field {
 
   .course-row .count {
     display: none;
+  }
+
+  .flashcard {
+    height: 280px;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
+}
+
+
+/* 15. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

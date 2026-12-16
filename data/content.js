@@ -1,16 +1,35 @@
+// ===========================================================
+// PaperVault — content.js
+// ALL THE SITE'S CONTENT IS IN THIS ONE FILE:
+//   Part 1: COURSES      (topics, quizzes, flashcards)
+//   Part 2: PAST PAPERS  (one line per subject)
+// Edit this file to update the site. You don't need to touch the HTML.
+// ===========================================================
+
+// ===========================================================
+// PART 1: COURSES
+// -----------------------------------------------------------
+// HOW TO ADD THINGS
+//  • New topic:     add { title: "...", text: "..." } to "topics"
+//  • New question:  add { q: "...", options: ["a","b","c","d"], answer: 1 }
+//                   (answer = position of the right option, starting at 0)
+//  • New flashcard: add { front: "question", back: "answer" }
+//  • New course:    copy a whole { ... } block and give it a new id
+// Keep the commas between items, and the quotes around text.
+// ===========================================================
+
 const COURSES = [
 
   // ---------------------------------------------------------
   // COURSE I — ICT
   // ---------------------------------------------------------
-
-    {
+  {
     id: "ict",
-    name: "Information & Communication Technology", 
-    short: "ICT", 
-    
+    name: "Information & Communication Technology",
+    short: "ICT",
+    desc: "How computers work, how data is stored and shared, and how to use technology safely.",
 
-topics: [
+    topics: [
       { title: "Introduction to Computers", text: "Types of computers and the parts of a computer system." },
       { title: "Hardware & Software", text: "Input, output and storage devices; system and application software." },
       { title: "Number Systems", text: "Binary, octal, decimal and hexadecimal, and converting between them." },
@@ -20,6 +39,7 @@ topics: [
       { title: "Databases", text: "Tables, records, fields, keys and simple queries." },
       { title: "Cyber Security & Ethics", text: "Malware, phishing, strong passwords and privacy." }
     ],
+
     quiz: [
       { q: "How many bits are in one byte?", options: ["4", "8", "16", "32"], answer: 1 },
       { q: "What is decimal 10 in binary?", options: ["1001", "1100", "1010", "0110"], answer: 2 },
@@ -142,10 +162,22 @@ topics: [
       { front: "Index of the last item in int a[10]?", back: "9  (positions go 0 to 9)" },
       { front: "What is a pointer?", back: "A variable that stores the memory address of another variable." }
     ]
-     }
+  }
 
 ];
 
+// ===========================================================
+// PART 2: PAST PAPERS
+// -----------------------------------------------------------
+// One line per subject on the Past Papers page.
+//
+// HOW TO ADD THE PAPERS
+//  1. Put the PDF in the "papers" folder, e.g. papers/ict.pdf (make the "papers" folder if it is not there)
+//  2. Write its name here:   file: "papers/ict.pdf"
+//  3. If file is "" (empty), the card shows "Coming Soon" instead.
+//
+// course must match an id in Part 1: ict, calculus, physics, pf
+// ===========================================================
 
 const PAPERS = [
   { course: "ict",      title: "Information & Communication Technology", file: "" },

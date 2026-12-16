@@ -1,2 +1,0 @@
-# PaperVault
-# helloworld
