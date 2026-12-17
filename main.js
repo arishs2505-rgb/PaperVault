@@ -1,4 +1,3 @@
-
 // Roman numbers for courses
 const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
@@ -257,17 +256,6 @@ document.querySelectorAll(".question").forEach(question => {
 // PART 6: EFFECTS
 // ==================================================
 
-// Coin effect
-const coin = document.querySelector(".coin");
-
-if (coin) {
-  for (let i = -8; i <= 8; i++) {
-    const layer = document.createElement("div");
-    layer.className = "edge";
-    layer.style.transform = `translateZ(${i}px)`;
-    coin.prepend(layer);
-  }
-}
 
 // Scroll animations
 const animated = document.querySelectorAll(

@@ -11,25 +11,20 @@
 
 <body>
 
-    <!--Creating a header for the contacts page-->
     <header class="header">
-        <div class="container nav">
-            <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo"
-                    class="logo-badge">PAPERVAULT</a>
-            
-            <nav class="menu">
-
-                <!--opens the desired page on the current tab-->
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="courses.html">Courses</a>
-                <a href="papers.html">Past Papers</a>
-                <a href="flashcards.html">FlashCards</a>
-                <a href="notes.html">Notes</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-        </div>
-    </header>
+    <div class="container nav"> <!--container nav gives the div two classes: container keeps it centred, and nav puts the logo and menu side by side.-->
+      <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo" class="logo-badge">PAPERVAULT</a>
+      <nav class="menu"> <!--<nav> is the HTML tag for a menu of links . it is basically div but nav navigation tell google and screen readers what part it is so better to use it-->
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="papers.html">Past Papers</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="notes.html">Notes</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
 
     <!--section acts as a container in which you can group things together which are to be displayed on the heading area -->
     <section class="mainheading">
