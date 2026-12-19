@@ -1,27 +1,25 @@
 <!DOCTYPE html>
 
-   
-<html lang="en">   <!--  and it's in English -->
+<html lang="en">
      <head>
-    <meta charset="UTF-8">                                  <!-- lets the page show symbols like ◆ and © -->
-    <meta name="viewport" content="width=device-width">     <!-- makes the page fit on phones -->
-    <title>Courses | PaperVault</title>                   
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">   <!-- gets our fonts from Google -->
-    <link rel="stylesheet" href="style.css">   
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Courses | PaperVault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
     </head>
 
 <body>
 
    <header class="header">
-    <div class="container nav"> <!--container nav gives the div two classes: container keeps it centred, and nav puts the logo and menu side by side.-->
+    <div class="container nav">
       <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo" class="logo-badge">PAPERVAULT</a>
-      <nav class="menu"> <!--<nav> is the HTML tag for a menu of links . it is basically div but nav navigation tell google and screen readers what part it is so better to use it-->
+      <nav class="menu">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="courses.html" class="active">Courses</a>
-        <a href="papers.html">Past Papers</a>
+        <a href="papers.html">Practice Papers</a>
         <a href="flashcards.html" >Flashcards</a>
         <a href="notes.html">Notes</a>
         <a href="contact.html">Contact</a>
@@ -30,56 +28,48 @@
   </header>
 
         <section class ="mainheading">
-             <!-- <section> = a chapter of the page (one whole part, like the title area) -->
 
             <div class="container">
-                 <!-- <div> = a box inside the chapter, used for arranging things (keeps it in the middle) -->
+
                     <p class="small-label">The Collection</p>
                     <h1>Courses</h1>
                     <p class="italic">Every topic of your first semester, in order.</p>
 
-                    
                     <div class="diamond">◆</div>
                     <div class="course-nav" id="course-nav"></div>
-
-
 
             </div>
         </section>
 
-        <div id="course-area"></div>  <!--a unique name so main.js can find this box-->
+        <div id="course-area"></div>
 
-         <footer class="footer">                  
-             
-            <div class="container">                       
-    
-               <img src="assets/iobm-logo.png" alt="IoBM logo" class="footer-badge">   
-               <p class="logo">PAPERVAULT</p>              
-      
-             <div class="diamond">◆</div>              
+         <footer class="footer">
 
-             <div class="footer-links">                 
-       
-                <a href="index.html">Home</a>            
-                <a href="about.html">About</a>            
-                <a href="courses.html">Courses</a>        
-                <a href="papers.html">Past Papers</a>    
-                <a href="flashcards.html">Flashcards</a>  
-                <a href="notes.html">Notes</a>           
-                <a href="contact.html">Contact</a>       
-      </div>                                     
-      <p class="imp">© 2026 PaperVault · A student ICT project for IoBM · Not an official IoBM website</p>   
+            <div class="container">
+
+               <img src="assets/iobm-logo.png" alt="IoBM logo" class="footer-badge">
+               <p class="logo">PAPERVAULT</p>
+
+             <div class="diamond">◆</div>
+
+             <div class="footer-links">
+
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="courses.html">Courses</a>
+                <a href="papers.html">Practice Papers</a>
+                <a href="flashcards.html">Flashcards</a>
+                <a href="notes.html">Notes</a>
+                <a href="contact.html">Contact</a>
+      </div>
+      <p class="imp">© 2026 PaperVault · A student ICT project for IoBM · Not an official IoBM website</p>
             </div>
-    </footer>  
+    </footer>
 
+   <a class="WAfloat" href="https://wa.me/923218992539" target="_blank">WhatsApp</a>
 
-   <a class="WAfloat" href="https://wa.me/923218992539" target="_blank">WhatsApp</a>  <!--target opens website in a new tab-->
-
-  <script src="data/content.js"></script>         
-  <script src="js/main.js"></script>            
-  
-  
-        
+  <script src="data/content.js"></script>
+  <script src="js/main.js"></script>
 
 </body>
 </html>

@@ -10,13 +10,13 @@
 <body>
 
   <header class="header">
-    <div class="container nav"> <!--container nav gives the div two classes: container keeps it centred, and nav puts the logo and menu side by side.-->
+    <div class="container nav">
       <a href="index.html" class="logo"><img src="assets/iobm-logo.png" alt="IoBM logo" class="logo-badge">PAPERVAULT</a>
-      <nav class="menu"> <!--<nav> is the HTML tag for a menu of links . it is basically div but nav navigation tell google and screen readers what part it is so better to use it-->
+      <nav class="menu">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="courses.html">Courses</a>
-        <a href="papers.html">Past Papers</a>
+        <a href="papers.html">Practice Papers</a>
         <a href="flashcards.html">Flashcards</a>
         <a href="notes.html" class="active">Notes</a>
         <a href="contact.html">Contact</a>
@@ -36,26 +36,22 @@
   <section class="container notes-layout">
     <form class="note-form" id="note-form">
         <h3>New Note</h3>
-        <input class="field" id="note-title" placeholder="Title" required> 
-        <!--you cant save if this box is empty is what required does-->
-       
+        <input class="field" id="note-title" placeholder="Title" required>
+
         <select class="field" id="note-course">
             <option>ICT</option>
             <option>Calculus</option>
             <option>Applied Physics</option>
             <option>Programming Fundamentals</option>
-        </select> <!--this opens a dropdown menu-->
+        </select>
 
         <textarea class="field" id="note-text" placeholder="Write your note here…" required></textarea>
-        <!--textarea is like input but for many lines of text and required means that the box cant be left empty-->
 
         <button type="submit" class="btn btn-solid">Save Note</button>
 
-
-
     </form>
     <div class="notes-list" id="notes-list"></div>
-    <!--saved notes will show here-->
+
   </section>
 
   <footer class="footer">
@@ -67,7 +63,7 @@
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="courses.html">Courses</a>
-        <a href="papers.html">Past Papers</a>
+        <a href="papers.html">Practice Papers</a>
         <a href="flashcards.html">Flashcards</a>
         <a href="notes.html">Notes</a>
         <a href="contact.html">Contact</a>

@@ -1,329 +1,175 @@
-// Roman numbers for courses
-const numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
-
-// ==================================================
-// PART 1: COURSES PAGE AND HOME COURSE LIST
-// ==================================================
-
 const courseArea = document.querySelector("#course-area");
 const courseNav = document.querySelector("#course-nav");
 
 if (courseArea) {
-  COURSES.forEach((course, i) => {
+  for (let i = 0; i < COURSES.length; i++) {
+    const course = COURSES[i];
+
     courseNav.innerHTML += `<a href="#${course.id}">${course.short}</a>`;
 
-    const topics = course.topics.map(topic =>
-      `<li><strong>${topic.title}</strong><span>${topic.text}</span></li>`
-    ).join("");
+    let topics = "";
+    for (let t = 0; t < course.topics.length; t++) {
+      topics += `<li><strong>${course.topics[t].title}</strong><span>${course.topics[t].text}</span></li>`;
+    }
 
-    const quiz = course.quiz.map((q, n) => `
-      <div class="question">
-        <p>${n + 1}. ${q.q}</p>
-        ${q.options.map((option, k) =>
-          `<button ${k === q.answer ? "data-correct" : ""}>${option}</button>`
-        ).join("")}
-      </div>
-    `).join("");
+    let quiz = "";
+    for (let q = 0; q < course.quiz.length; q++) {
+      const question = course.quiz[q];
+      quiz += `<div class="question"><p>${q + 1}. ${question.q}</p>`;
+      for (let a = 0; a < question.options.length; a++) {
+        const isRight = (a === question.answer);
+        quiz += `<button onclick="checkAnswer(this, ${isRight})">${question.options[a]}</button>`;
+      }
+      quiz += `</div>`;
+    }
 
     courseArea.innerHTML += `
       <section class="course" id="${course.id}">
         <div class="container">
           <div class="course-head">
-            <p>Course ${numerals[i]}</p>
             <h2>${course.name}</h2>
             <p>${course.desc}</p>
           </div>
-
           <ol class="topics">${topics}</ol>
-
-          <div class="quiz">
-            <h3>Practice Quiz</h3>
-            ${quiz}
-          </div>
-
-          <div class="buttons">
-            <a class="btn btn-line" href="flashcards.html">Flashcards</a>
-            <a class="btn btn-line" href="papers.html">Past Papers</a>
-          </div>
+          <div class="quiz"><h3>Practice Quiz</h3>${quiz}</div>
         </div>
       </section>`;
-  });
-
-  if (location.hash) {
-    document.querySelector(location.hash)?.scrollIntoView();
   }
 }
 
-// Show courses on home page
+function checkAnswer(button, isRight) {
+  if (isRight) {
+    button.classList.add("right");
+  } else {
+    button.classList.add("wrong");
+  }
+}
+
 const courseList = document.querySelector("#course-list");
 
 if (courseList) {
-  courseList.innerHTML = COURSES.map((course, i) => `
-    <a href="courses.html#${course.id}" class="course-row">
-      <span class="numeral">${numerals[i]}</span>
-      <h3>${course.name}</h3>
-      <span class="count">${course.topics.length} topics</span>
-      <span class="arrow">→</span>
-    </a>
-  `).join("");
+  for (let i = 0; i < COURSES.length; i++) {
+    courseList.innerHTML += `
+      <a href="courses.html#${COURSES[i].id}" class="course-row">
+        <span class="numeral">${i + 1}.</span>
+        <h3>${COURSES[i].name}</h3>
+        <span class="count">${COURSES[i].topics.length} topics</span>
+        <span class="arrow">→</span>
+      </a>`;
+  }
 }
 
-
-// ==================================================
-// PART 2: PAST PAPERS PAGE
-// ==================================================
 
 const paperGrid = document.querySelector("#paper-grid");
 
 if (paperGrid) {
-  paperGrid.innerHTML = PAPERS.map(paper => `
-    <article class="paper">
-      <span class="meta">Past Papers</span>
-      <h4>${paper.title}</h4>
-      ${paper.file
-        ? `<a class="btn btn-solid" href="${paper.file}" target="_blank">Open PDF</a>`
-        : `<span class="btn btn-line disabled">Coming Soon</span>`
-      }
-    </article>
-  `).join("");
+  for (let i = 0; i < PAPERS.length; i++) {
+    let button = `<span class="btn btn-line disabled">Coming Soon</span>`;
+    if (PAPERS[i].file !== "") {
+      button = `<a class="btn btn-solid" href="${PAPERS[i].file}" target="_blank">Open PDF</a>`;
+    }
+    paperGrid.innerHTML += `
+      <div class="paper">
+        <span class="meta">Practice Paper</span>
+        <h4>${PAPERS[i].title}</h4>
+        ${button}
+      </div>`;
+  }
 }
 
-
-// ==================================================
-// PART 3: FLASHCARDS PAGE
-// ==================================================
 
 const flashcard = document.querySelector("#flashcard");
+let cards = [];
+let number = 0;
+
+function showCard() {
+  flashcard.classList.remove("flipped");
+  document.querySelector("#card-front").textContent = cards[number].front;
+  document.querySelector("#card-back").textContent = cards[number].back;
+  document.querySelector("#card-count").textContent = (number + 1) + " / " + cards.length;
+}
+
+function chooseCourse(i) {
+  cards = COURSES[i].flashcards;
+  number = 0;
+  showCard();
+}
+
+function flipCard() {
+  flashcard.classList.toggle("flipped");
+}
+
+function nextCard() {
+  number = number + 1;
+  if (number === cards.length) {
+    number = 0;
+  }
+  showCard();
+}
+
+function prevCard() {
+  number = number - 1;
+  if (number < 0) {
+    number = cards.length - 1;
+  }
+  showCard();
+}
 
 if (flashcard) {
-  const front = document.querySelector("#card-front");
-  const back = document.querySelector("#card-back");
-  const counter = document.querySelector("#card-count");
-  const deckButtons = document.querySelector("#deck-buttons");
-
-  let deck = [];
-  let position = 0;
-
-  function showCard() {
-    if (!deck.length) return;
-
-    flashcard.classList.remove("flipped");
-    front.textContent = deck[position].front;
-    back.textContent = deck[position].back;
-    counter.textContent = `${position + 1} / ${deck.length}`;
+  for (let i = 0; i < COURSES.length; i++) {
+    document.querySelector("#deck-buttons").innerHTML += `<button onclick="chooseCourse(${i})">${COURSES[i].short}</button>`;
   }
 
-  function chooseCourse(course, button) {
-    deck = course.flashcards;
-    position = 0;
+  flashcard.onclick = flipCard;
+  document.querySelector("#next-card").onclick = nextCard;
+  document.querySelector("#prev-card").onclick = prevCard;
 
-    deckButtons.querySelectorAll(".chip").forEach(b =>
-      b.classList.remove("active")
-    );
-
-    button.classList.add("active");
-    showCard();
-  }
-
-  COURSES.forEach(course => {
-    const button = document.createElement("button");
-
-    button.className = "chip";
-    button.textContent = course.short;
-
-    button.addEventListener("click", () =>
-      chooseCourse(course, button)
-    );
-
-    deckButtons.appendChild(button);
-  });
-
-  flashcard.addEventListener("click", () =>
-    flashcard.classList.toggle("flipped")
-  );
-
-  document.querySelector("#next-card").addEventListener("click", () => {
-    position = (position + 1) % deck.length;
-    showCard();
-  });
-
-  document.querySelector("#prev-card").addEventListener("click", () => {
-    position = (position - 1 + deck.length) % deck.length;
-    showCard();
-  });
-
-  document.querySelector("#shuffle-cards").addEventListener("click", () => {
-    deck.sort(() => Math.random() - 0.5);
-    position = 0;
-    showCard();
-  });
-
-  chooseCourse(COURSES[0], deckButtons.querySelector(".chip"));
+  chooseCourse(0);
 }
 
 
-// ==================================================
-// PART 4: NOTES PAGE
-// ==================================================
-
 const noteForm = document.querySelector("#note-form");
+const notesList = document.querySelector("#notes-list");
+let notes = [];
 
-if (noteForm) {
-  const notesList = document.querySelector("#notes-list");
-
-  let notes = JSON.parse(localStorage.getItem("papervault-notes") || "[]");
-
-  function saveNotes() {
-    localStorage.setItem("papervault-notes", JSON.stringify(notes));
+function showNotes() {
+  notesList.innerHTML = "";
+  for (let i = 0; i < notes.length; i++) {
+    notesList.innerHTML += `
+      <div class="note">
+        <p class="meta">${notes[i].course}</p>
+        <h4>${notes[i].title}</h4>
+        <p>${notes[i].text}</p>
+        <button onclick="deleteNote(${i})">Delete</button>
+      </div>`;
   }
+}
 
-  function showNotes() {
-    notesList.innerHTML = "";
+function saveNotes() {
+  localStorage.setItem("notes", JSON.stringify(notes));
+}
 
-    if (!notes.length) {
-      notesList.innerHTML = '<div class="empty">Your vault is empty. Write your first note.</div>';
-      return;
-    }
-
-    notes.slice().reverse().forEach((note, i) => {
-      const box = document.createElement("div");
-      box.className = "note";
-
-      box.innerHTML = `
-        <p class="meta">${note.course} · ${note.date}</p>
-        <h4></h4>
-        <p></p>
-        <button>Delete</button>
-      `;
-
-      box.querySelector("h4").textContent = note.title;
-      box.querySelectorAll("p")[1].textContent = note.text;
-
-      box.querySelector("button").addEventListener("click", () => {
-        if (confirm("Delete this note?")) {
-          notes.splice(notes.length - 1 - i, 1);
-          saveNotes();
-          showNotes();
-        }
-      });
-
-      notesList.appendChild(box);
-    });
-  }
-
-  noteForm.addEventListener("submit", event => {
-    event.preventDefault();
-
-    notes.push({
-      title: document.querySelector("#note-title").value,
-      course: document.querySelector("#note-course").value,
-      text: document.querySelector("#note-text").value,
-      date: new Date().toLocaleDateString()
-    });
-
-    saveNotes();
-    showNotes();
-    noteForm.reset();
-  });
-
+function deleteNote(i) {
+  notes.splice(i, 1);
+  saveNotes();
   showNotes();
 }
 
-
-// ==================================================
-// PART 5: QUIZZES
-// ==================================================
-
-document.querySelectorAll(".question").forEach(question => {
-  const answers = question.querySelectorAll("button");
-
-  answers.forEach(answer => {
-    answer.addEventListener("click", () => {
-      if (answer.hasAttribute("data-correct")) {
-        answer.classList.add("right");
-      } else {
-        answer.classList.add("wrong");
-        question.querySelector("[data-correct")?.classList.add("right");
-      }
-
-      answers.forEach(button => button.disabled = true);
-    });
-  });
-});
-
-
-// ==================================================
-// PART 6: EFFECTS
-// ==================================================
-
-// Coin effect
-const coin = document.querySelector(".coin");
-
-if (coin) {
-  for (let i = -8; i <= 8; i++) {
-    const layer = document.createElement("div");
-    layer.className = "edge";
-    layer.style.transform = `translateZ(${i}px)`;
-    coin.prepend(layer);
+if (noteForm) {
+  if (localStorage.getItem("notes")) {
+    notes = JSON.parse(localStorage.getItem("notes"));
   }
+  showNotes();
+
+  noteForm.onsubmit = function (event) {
+    event.preventDefault();
+    notes.push({
+      title: document.querySelector("#note-title").value,
+      course: document.querySelector("#note-course").value,
+      text: document.querySelector("#note-text").value
+    });
+    saveNotes();
+    showNotes();
+    noteForm.reset();
+  };
 }
-
-// Scroll animations
-const animated = document.querySelectorAll(
-  ".section h2, .section .italic, .feature, .stat, .course-row, " +
-  ".faq details, .band, .course-head, .topics li, .quiz, " +
-  ".contact-card, .note-form, .notes-list, .quick-links, " +
-  ".about-intro, .member, .course-buttons"
-);
-
-animated.forEach((el, i) => {
-  el.classList.add("reveal");
-  el.style.transitionDelay =
-    (Array.from(el.parentElement.children).indexOf(el) % 4) * 0.12 + "s";
-});
-
-const watcher = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-
-      if (entry.target.classList.contains("stat")) {
-        countUp(entry.target);
-      }
-
-      watcher.unobserve(entry.target);
-      setTimeout(() => entry.target.style.transitionDelay = "0s", 1500);
-    }
-  });
-}, { threshold: 0.15 });
-
-animated.forEach(el => watcher.observe(el));
-
-// Count-up effect
-function countUp(stat) {
-  const number = stat.querySelector(".count");
-  const target = Number(number.dataset.target);
-  let current = 0;
-
-  const timer = setInterval(() => {
-    current++;
-    number.textContent = current + (number.dataset.suffix || "");
-
-    if (current >= target) clearInterval(timer);
-  }, 1200 / target);
-}
-
-// Scroll progress and header effect
-const progress = document.createElement("div");
-progress.className = "progress";
-document.body.appendChild(progress);
-
-const header = document.querySelector(".header");
-
-window.addEventListener("scroll", () => {
-  const height = document.body.scrollHeight - window.innerHeight;
-  progress.style.width = (height > 0 ? window.scrollY / height * 100 : 0) + "%";
-
-  header?.classList.toggle("scrolled", window.scrollY > 40);
-});
-
